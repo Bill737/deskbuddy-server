@@ -11,9 +11,9 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
-      - key: ANTHROPIC_API_KEY
+      - key: GEMINI_CHAT_API_KEY
         sync: false
-      - key: OPENAI_API_KEY
+      - key: GEMINI_AUDIO_API_KEY
         sync: false
       - key: DEVICE_TOKEN
         sync: false
