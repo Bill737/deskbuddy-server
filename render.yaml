@@ -1,0 +1,19 @@
+# Render Blueprint for the standalone DeskBuddy server
+services:
+  - type: web
+    name: deskbuddy-server
+    runtime: python
+    plan: free              # 想避免休眠改成 starter
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DEVICE_TOKEN
+        sync: false
